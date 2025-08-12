@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: Arial, sans-serif;
+}
+
+#buttons {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+}
+
+button {
+    margin: 5px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.8);
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: rgba(200,200,200,0.9);
+}

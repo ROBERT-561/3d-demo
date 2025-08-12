@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Room Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="buttons">
+  <button id="resetView">Reset View</button>
+  <button id="zoomIn">Zoom In</button>
+  <button id="zoomOut">Zoom Out</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.153.0/examples/js/loaders/GLTFLoader.js"></script>
+
+<script>
+  // Scene setup
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x202020);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({antialias: true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  // Lights
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.2);
+  scene.add(hemiLight);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+  dirLight.position.set(5, 10, 7);
+  scene.add(dirLight);
+
+  // Controls
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  camera.position.set(0, 1.5, 3);
+  controls.update();
+
+  // Load model
+  const loader = new THREE.GLTFLoader();
+  loader.load('scene.glb', function(gltf) {
+      scene.add(gltf.scene);
+  }, undefined, function(error) {
+      console.error(error);
+  });
+
+  // Buttons
+  document.getElementById('resetView').onclick = () => {
+    camera.position.set(0, 1.5, 3);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  };
+  document.getElementById('zoomIn').onclick = () => {
+    camera.position.multiplyScalar(0.9);
+    controls.update();
+  };
+  document.getElementById('zoomOut').onclick = () => {
+    camera.position.multiplyScalar(1.1);
+    controls.update();
+  };
+
+  // Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // Render loop
+  function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+</body>
+</html>
